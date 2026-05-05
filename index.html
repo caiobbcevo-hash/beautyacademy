@@ -1,0 +1,829 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Beauty Academy - Cursos de Beleza Profissional</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700;800&family=Lato:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Lato', sans-serif;
+            background-color: #ffffff;
+            color: #1a1a1a;
+            line-height: 1.6;
+        }
+
+        h1, h2, h3, h4, h5, h6 {
+            font-family: 'Playfair Display', serif;
+            font-weight: 700;
+            letter-spacing: -0.5px;
+        }
+
+        .container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 1rem;
+        }
+
+        @media (min-width: 640px) {
+            .container {
+                padding: 0 1.5rem;
+            }
+        }
+
+        @media (min-width: 1024px) {
+            .container {
+                padding: 0 2rem;
+            }
+        }
+
+        /* Header */
+        header {
+            background-color: #ffffff;
+            border-bottom: 1px solid #f0f0f0;
+            position: sticky;
+            top: 0;
+            z-index: 50;
+        }
+
+        header .container {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding-top: 1.5rem;
+            padding-bottom: 1.5rem;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .logo-circle {
+            width: 40px;
+            height: 40px;
+            background: linear-gradient(to bottom right, #d4a574, #c4956d);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #ffffff;
+            font-weight: bold;
+            font-size: 1.125rem;
+        }
+
+        .logo h1 {
+            font-size: 1.5rem;
+            color: #1a1a1a;
+        }
+
+        nav {
+            display: none;
+        }
+
+        @media (min-width: 768px) {
+            nav {
+                display: flex;
+                gap: 2rem;
+            }
+
+            nav a {
+                color: #1a1a1a;
+                text-decoration: none;
+                transition: color 0.3s;
+            }
+
+            nav a:hover {
+                color: #d4a574;
+            }
+        }
+
+        /* Hero Section */
+        .hero {
+            padding: 5rem 0;
+            background-color: #ffffff;
+        }
+
+        .hero .container {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+
+        @media (min-width: 768px) {
+            .hero .container {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        .hero-content h1 {
+            font-size: 3rem;
+            line-height: 1.2;
+            margin-bottom: 1.5rem;
+            color: #1a1a1a;
+        }
+
+        .hero-label {
+            color: #d4a574;
+            font-weight: 600;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            font-size: 0.875rem;
+            margin-bottom: 1rem;
+        }
+
+        .hero-content p {
+            font-size: 1.125rem;
+            color: #666666;
+            margin-bottom: 2rem;
+            line-height: 1.8;
+        }
+
+        .hero-buttons {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+
+        @media (min-width: 640px) {
+            .hero-buttons {
+                flex-direction: row;
+            }
+        }
+
+        .btn {
+            padding: 0.875rem 2rem;
+            border: none;
+            border-radius: 0.5rem;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-decoration: none;
+            display: inline-block;
+            text-align: center;
+        }
+
+        .btn-primary {
+            background-color: #1a1a1a;
+            color: #ffffff;
+        }
+
+        .btn-primary:hover {
+            background-color: #333333;
+        }
+
+        .btn-secondary {
+            background-color: #ffffff;
+            color: #1a1a1a;
+            border: 1px solid #d4a574;
+        }
+
+        .btn-secondary:hover {
+            background-color: #f9f9f9;
+        }
+
+        .hero-image {
+            background: linear-gradient(135deg, #f5e6e0 0%, #f0ddd5 100%);
+            border-radius: 1rem;
+            overflow: hidden;
+            height: 400px;
+        }
+
+        .hero-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        /* Courses Section */
+        .courses {
+            padding: 5rem 0;
+            background-color: #ffffff;
+        }
+
+        .courses-header {
+            text-align: center;
+            margin-bottom: 4rem;
+        }
+
+        .courses-header h2 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            color: #1a1a1a;
+        }
+
+        .courses-header p {
+            font-size: 1.125rem;
+            color: #666666;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .courses-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 2rem;
+        }
+
+        @media (min-width: 768px) {
+            .courses-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+
+        .course-card {
+            background-color: #ffffff;
+            border: 1px solid #f0f0f0;
+            border-radius: 0.5rem;
+            overflow: hidden;
+            transition: all 0.3s;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+        }
+
+        .course-card:hover {
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+        }
+
+        .course-image {
+            width: 100%;
+            height: 250px;
+            background-color: #f0f0f0;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .course-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s;
+        }
+
+        .course-card:hover .course-image img {
+            transform: scale(1.05);
+        }
+
+        .course-badge {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            background-color: #d4a574;
+            color: #ffffff;
+            padding: 0.5rem 1rem;
+            border-radius: 9999px;
+            font-size: 0.875rem;
+            font-weight: 600;
+        }
+
+        .course-content {
+            padding: 2rem;
+        }
+
+        .course-content h3 {
+            font-size: 1.5rem;
+            margin-bottom: 0.5rem;
+            color: #1a1a1a;
+        }
+
+        .course-subtitle {
+            color: #d4a574;
+            font-size: 0.875rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+        }
+
+        .course-description {
+            color: #666666;
+            font-size: 0.95rem;
+            margin-bottom: 1.5rem;
+            line-height: 1.6;
+        }
+
+        .course-price {
+            margin-bottom: 1.5rem;
+        }
+
+        .price-main {
+            font-size: 2rem;
+            font-weight: bold;
+            color: #1a1a1a;
+        }
+
+        .price-note {
+            font-size: 0.875rem;
+            color: #999999;
+            margin-top: 0.5rem;
+        }
+
+        .course-features {
+            margin-bottom: 1.5rem;
+            padding-bottom: 1.5rem;
+            border-bottom: 1px solid #f0f0f0;
+        }
+
+        .features-toggle {
+            background: none;
+            border: none;
+            cursor: pointer;
+            width: 100%;
+            text-align: left;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-weight: 600;
+            color: #1a1a1a;
+            margin-bottom: 1rem;
+        }
+
+        .features-list {
+            display: none;
+            list-style: none;
+        }
+
+        .features-list.active {
+            display: block;
+        }
+
+        .features-list li {
+            display: flex;
+            gap: 0.75rem;
+            margin-bottom: 0.75rem;
+            font-size: 0.95rem;
+            color: #666666;
+        }
+
+        .features-list li:before {
+            content: "✓";
+            color: #d4a574;
+            font-weight: bold;
+            flex-shrink: 0;
+        }
+
+        .course-cta {
+            margin-bottom: 1rem;
+        }
+
+        .course-cta a {
+            display: block;
+            background-color: #1a1a1a;
+            color: #ffffff;
+            padding: 0.875rem;
+            border-radius: 0.5rem;
+            text-align: center;
+            text-decoration: none;
+            font-weight: 600;
+            transition: background-color 0.3s;
+        }
+
+        .course-cta a:hover {
+            background-color: #333333;
+        }
+
+        /* Testimonials Section */
+        .testimonials {
+            padding: 5rem 0;
+            background-color: #f9f9f9;
+        }
+
+        .testimonials-header {
+            text-align: center;
+            margin-bottom: 4rem;
+        }
+
+        .testimonials-header h2 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            color: #1a1a1a;
+        }
+
+        .testimonials-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 2rem;
+        }
+
+        @media (min-width: 768px) {
+            .testimonials-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        .testimonial-card {
+            background-color: #ffffff;
+            padding: 2rem;
+            border-radius: 0.5rem;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+        }
+
+        .stars {
+            display: flex;
+            gap: 0.25rem;
+            margin-bottom: 1rem;
+        }
+
+        .star {
+            color: #d4a574;
+            font-size: 1.25rem;
+        }
+
+        .testimonial-text {
+            color: #666666;
+            font-size: 1rem;
+            margin-bottom: 1.5rem;
+            font-style: italic;
+            line-height: 1.8;
+        }
+
+        .testimonial-author {
+            border-top: 1px solid #f0f0f0;
+            padding-top: 1rem;
+        }
+
+        .author-name {
+            font-weight: 600;
+            color: #1a1a1a;
+            margin-bottom: 0.25rem;
+        }
+
+        .author-role {
+            font-size: 0.875rem;
+            color: #d4a574;
+        }
+
+        /* CTA Section */
+        .cta-section {
+            padding: 5rem 0;
+            background: linear-gradient(135deg, #1a1a1a 0%, #333333 100%);
+            color: #ffffff;
+            text-align: center;
+        }
+
+        .cta-section h2 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            color: #ffffff;
+        }
+
+        .cta-section p {
+            font-size: 1.125rem;
+            margin-bottom: 2rem;
+            color: #e0e0e0;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .cta-section .btn {
+            background-color: #d4a574;
+            color: #1a1a1a;
+        }
+
+        .cta-section .btn:hover {
+            background-color: #e0b589;
+        }
+
+        /* Footer */
+        footer {
+            background-color: #ffffff;
+            border-top: 1px solid #f0f0f0;
+            padding: 3rem 0;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        @media (min-width: 768px) {
+            .footer-content {
+                grid-template-columns: repeat(4, 1fr);
+            }
+        }
+
+        .footer-section h4 {
+            font-size: 1rem;
+            margin-bottom: 1rem;
+            color: #1a1a1a;
+        }
+
+        .footer-section ul {
+            list-style: none;
+        }
+
+        .footer-section ul li {
+            margin-bottom: 0.5rem;
+        }
+
+        .footer-section ul li a {
+            color: #666666;
+            text-decoration: none;
+            font-size: 0.95rem;
+            transition: color 0.3s;
+        }
+
+        .footer-section ul li a:hover {
+            color: #d4a574;
+        }
+
+        .footer-bottom {
+            border-top: 1px solid #f0f0f0;
+            padding-top: 2rem;
+            text-align: center;
+            color: #999999;
+            font-size: 0.95rem;
+        }
+
+        /* Divider */
+        .divider {
+            height: 1px;
+            background: linear-gradient(to right, transparent, #d4a574, transparent);
+            opacity: 0.3;
+            margin: 4rem 0;
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <div class="logo">
+                <div class="logo-circle">B</div>
+                <h1>Beauty Academy</h1>
+            </div>
+            <nav>
+                <a href="#cursos">Cursos</a>
+                <a href="#depoimentos">Depoimentos</a>
+                <a href="#contato">Contato</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <p class="hero-label">Cursos Profissionais de Beleza</p>
+                <h1>Transforme Sua Carreira</h1>
+                <p>Aprenda com especialistas do mercado e domine as técnicas mais procuradas em extensão de cílios e maquiagem.</p>
+                <div class="hero-buttons">
+                    <a href="#cursos" class="btn btn-primary">Explorar Cursos</a>
+                    <a href="#" class="btn btn-secondary">Saiba Mais</a>
+                </div>
+                <div>
+                    <span>⭐ 4.9/5 (500+ avaliações)</span>
+                </div>
+            </div>
+            <div class="hero-image">
+                <img src="https://d2xsxph8kpxj0f.cloudfront.net/310519663600134972/MVmL94BjZeom9enss933vi/makeup-course-hero-jVmNddC3stEc5ucxVN2Mai.webp" alt="Beauty Academy">
+            </div>
+        </div>
+    </section>
+
+    <div class="divider"></div>
+
+    <!-- Courses Section -->
+    <section class="courses" id="cursos">
+        <div class="container">
+            <div class="courses-header">
+                <p class="hero-label">Nossos Cursos</p>
+                <h2>Escolha Seu Caminho na Beleza</h2>
+                <p>Três cursos completos e profissionais para você dominar as técnicas mais procuradas do mercado.</p>
+            </div>
+
+            <div class="courses-grid">
+                <!-- Curso 1: Cílios -->
+                <div class="course-card">
+                    <div class="course-image">
+                        <img src="https://d2xsxph8kpxj0f.cloudfront.net/310519663600134972/MVmL94BjZeom9enss933vi/lashes-course-hero-iJR48e8Pdoyixxz5fUmB7G.webp" alt="Extensão de Cílios">
+                        <span class="course-badge">Oferta</span>
+                    </div>
+                    <div class="course-content">
+                        <h3>Escola dos Cílios 3.0</h3>
+                        <p class="course-subtitle">Extensão de Cilios do Básico ao Avançado</p>
+                        <p class="course-description">Domine a arte da extensão de cílios com técnicas que garantem resultados profissionais e duráveis. Aprenda com as melhores do mercado.</p>
+                        
+                        <div class="course-price">
+                            <span class="price-main">R$ 54,50</span>
+                            <p class="price-note">Acesso imediato + Bônus inclusos</p>
+                        </div>
+
+                        <div class="course-features">
+                            <button class="features-toggle" onclick="toggleFeatures(this)">
+                                <span>O que está incluído</span>
+                                <span>▼</span>
+                            </button>
+                            <ul class="features-list">
+                                <li>Acesso imediato ao curso</li>
+                                <li>15 Certificados Profissionais Gratuitos</li>
+                                <li>Acesso vitalício + atualizações futuras</li>
+                                <li>5 Técnicas Gratuitas e Bônus</li>
+                                <li>Curso de Manicure e Pedicure Bônus</li>
+                                <li>Pague um curso e leve 5 cursos gratuitos!</li>
+                                <li><strong>BÔNUS 1:</strong> Logotipo Profissional ($10.90)</li>
+                                <li><strong>BÔNUS 2:</strong> Apostila de Treino ($2.90)</li>
+                                <li><strong>BÔNUS 3:</strong> Organização para Lashers ($2.90)</li>
+                            </ul>
+                        </div>
+
+                        <div class="course-cta">
+                            <a href="https://pay.kiwify.com.br/8yO8OxG?afid=6Uo2i6mo" target="_blank" rel="noopener noreferrer">Começar Agora</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Curso 2: Maquiagem -->
+                <div class="course-card">
+                    <div class="course-image">
+                        <img src="https://d2xsxph8kpxj0f.cloudfront.net/310519663600134972/MVmL94BjZeom9enss933vi/makeup-course-hero-jVmNddC3stEc5ucxVN2Mai.webp" alt="Maquiagem">
+                        <span class="course-badge">Oferta</span>
+                    </div>
+                    <div class="course-content">
+                        <h3>Curso Maquiagem na Web</h3>
+                        <p class="course-subtitle">Automaquiagem 1.0</p>
+                        <p class="course-description">Crie designs únicos e profissionais em maquiagem. Aprenda técnicas modernas, teoria de cores e aplicação de produtos com as melhores profissionais.</p>
+                        
+                        <div class="course-price">
+                            <span class="price-main">R$ 110,00</span>
+                            <p class="price-note">Acesso imediato + Garantia 15 dias</p>
+                        </div>
+
+                        <div class="course-features">
+                            <button class="features-toggle" onclick="toggleFeatures(this)">
+                                <span>O que está incluído</span>
+                                <span>▼</span>
+                            </button>
+                            <ul class="features-list">
+                                <li>Acesso imediato ao curso</li>
+                                <li>Garantia de 15 dias</li>
+                                <li>Pagamento 100% seguro</li>
+                                <li>Seus dados protegidos com encriptação</li>
+                                <li>Técnicas de maquiagem modernas</li>
+                                <li>Teoria de cores avançada</li>
+                                <li><strong>BÔNUS 1:</strong> Método Make 9 Minutos ($6.00)</li>
+                                <li><strong>BÔNUS 2:</strong> Manual: Como escolher Produtos Certos ($1.90)</li>
+                            </ul>
+                        </div>
+
+                        <div class="course-cta">
+                            <a href="https://pay.kiwify.com.br/7s95UAe?afid=VsMdchXJ" target="_blank" rel="noopener noreferrer">Começar Agora</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Curso 3: Alongamento de Unhas -->
+                <div class="course-card">
+                    <div class="course-image">
+                        <img src="https://files.manuscdn.com/user_upload_by_module/session_file/310519663630611435/PgyVWAQUCgvFlGYH.jpg" alt="Alongamento de Unhas">
+                        <span class="course-badge">Oferta</span>
+                    </div>
+                    <div class="course-content">
+                        <h3>Alongamento De Unha</h3>
+                        <p class="course-subtitle">Técnica Profissional Completa</p>
+                        <p class="course-description">Alongamento + 9 dicas para ter unhas grandes e fortes. Unhas amareladas? Conheça as possíveis causas. A manutenção é mínima, mas essencial para resultados perfeitos. Aprenda as técnicas profissionais utilizadas pelas melhores especialistas do mercado.</p>
+                        
+                        <div class="course-price">
+                            <span class="price-main">R$ 71,25</span>
+                            <p class="price-note">Acesso imediato + Dicas profissionais</p>
+                        </div>
+
+                        <div class="course-features">
+                            <button class="features-toggle" onclick="toggleFeatures(this)">
+                                <span>O que está incluído</span>
+                                <span>▼</span>
+                            </button>
+                            <ul class="features-list">
+                                <li>Acesso imediato ao curso</li>
+                                <li>Técnica completa de alongamento</li>
+                                <li>9 Dicas para ter unhas grandes e fortes</li>
+                                <li>Como tratar unhas amareladas</li>
+                                <li>Manutenção mínima e fácil</li>
+                                <li>Pagamento 100% seguro</li>
+                                <li>Dados protegidos com encriptação</li>
+                            </ul>
+                        </div>
+
+                        <div class="course-cta">
+                            <a href="https://sun.eduzz.com/2267695?a=36475118" target="_blank" rel="noopener noreferrer">Começar Agora</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section class="testimonials" id="depoimentos">
+        <div class="container">
+            <div class="testimonials-header">
+                <p class="hero-label">Depoimentos</p>
+                <h2>O Que Nossas Alunas Dizem</h2>
+            </div>
+
+            <div class="testimonials-grid">
+                <div class="testimonial-card">
+                    <div class="stars">
+                        <span class="star">★</span>
+                        <span class="star">★</span>
+                        <span class="star">★</span>
+                        <span class="star">★</span>
+                        <span class="star">★</span>
+                    </div>
+                    <p class="testimonial-text">"Transformei minha carreira com este curso. As técnicas ensinadas são exatamente o que o mercado procura."</p>
+                    <div class="testimonial-author">
+                        <p class="author-name">Marina Silva</p>
+                        <p class="author-role">Lashista Profissional</p>
+                    </div>
+                </div>
+
+                <div class="testimonial-card">
+                    <div class="stars">
+                        <span class="star">★</span>
+                        <span class="star">★</span>
+                        <span class="star">★</span>
+                        <span class="star">★</span>
+                        <span class="star">★</span>
+                    </div>
+                    <p class="testimonial-text">"O melhor investimento que fiz. Agora tenho clientes marcados com 3 meses de antecedência!"</p>
+                    <div class="testimonial-author">
+                        <p class="author-name">Beatriz Costa</p>
+                        <p class="author-role">Maquiadora Profissional</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta-section">
+        <div class="container">
+            <h2>Pronto para Transformar Sua Carreira?</h2>
+            <p>Escolha um dos nossos cursos profissionais e comece sua jornada na beleza hoje mesmo.</p>
+            <a href="#cursos" class="btn">Ver Todos os Cursos</a>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h4>Cursos</h4>
+                    <ul>
+                        <li><a href="#cursos">Extensão de Cílios</a></li>
+                        <li><a href="#cursos">Maquiagem</a></li>
+                        <li><a href="#cursos">Alongamento de Unhas</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Suporte</h4>
+                    <ul>
+                        <li><a href="#">FAQ</a></li>
+                        <li><a href="#">Contato</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Legal</h4>
+                    <ul>
+                        <li><a href="#">Termos</a></li>
+                        <li><a href="#">Privacidade</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Redes Sociais</h4>
+                    <ul>
+                        <li><a href="#">Instagram</a></li>
+                        <li><a href="#">TikTok</a></li>
+                        <li><a href="#">YouTube</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 Beauty Academy. Todos os direitos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        function toggleFeatures(button) {
+            const list = button.nextElementSibling;
+            list.classList.toggle('active');
+            const arrow = button.querySelector('span:last-child');
+            arrow.style.transform = list.classList.contains('active') ? 'rotate(180deg)' : 'rotate(0deg)';
+        }
+    </script>
+</body>
+</html>
